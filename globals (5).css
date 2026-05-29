@@ -1,0 +1,126 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { PageHero } from '@/components/page-hero'
+import { Reveal } from '@/components/reveal'
+
+export const metadata: Metadata = {
+  title: 'About — Craftsmanship & Story | Prime Doors',
+  description:
+    'The story of Prime Doors — two decades of crafting premium wooden doors, closets and bespoke interiors in Chandigarh.',
+}
+
+const stats = [
+  ['20+', 'Years of craft'],
+  ['3,500+', 'Doors delivered'],
+  ['400+', 'Luxury projects'],
+  ['100%', 'Made to measure'],
+]
+
+export default function AboutPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="About Prime Doors"
+        title="Two decades of quiet craftsmanship"
+        subtitle="A family workshop turned premium brand, built on timber, patience and precision."
+        image="/images/craftsmanship.png"
+      />
+
+      {/* Story */}
+      <section className="mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-20">
+          <Reveal className="lg:col-span-5">
+            <p className="text-[11px] uppercase tracking-luxury text-accent">Our Story</p>
+            <h2 className="mt-6 text-balance font-serif text-4xl font-light leading-tight md:text-5xl">
+              Built around the grain of the wood, and the people we build for.
+            </h2>
+          </Reveal>
+          <Reveal delay={120} className="lg:col-span-6 lg:col-start-7">
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              Prime Doors began in a modest Chandigarh workshop with a simple belief — that a door
+              should be as considered as the home it belongs to. Over the years, that belief grew
+              into a full atelier of artisans, designers and finishers.
+            </p>
+            <p className="mt-6 leading-relaxed text-muted-foreground">
+              Today we craft doors, closets, wall cladding and built-in furniture for villas, luxury
+              apartments and the architects who design them. Every commission is treated as a
+              one-of-a-kind piece, drawn, built and finished to order.
+            </p>
+            <p className="mt-6 leading-relaxed text-muted-foreground">
+              We have grown, but our principles have not changed: select the finest timber, respect
+              the craft, and obsess over the details no one else notices.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="border-y border-border bg-card">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-2 gap-px border-x border-border bg-border px-0 md:grid-cols-4">
+          {stats.map(([n, l], i) => (
+            <Reveal key={l} delay={i * 80} className="bg-card p-8 text-center md:p-12">
+              <p className="font-serif text-4xl font-light text-accent md:text-5xl">{n}</p>
+              <p className="mt-3 text-[11px] uppercase tracking-wide-luxury text-muted-foreground">{l}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Mission / Vision */}
+      <section className="mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
+        <div className="grid gap-px border border-border bg-border md:grid-cols-3">
+          {[
+            ['Mission', 'To craft wooden doors and interiors of uncompromising quality, made to last generations.'],
+            ['Vision', 'To be the most trusted name in luxury wooden craftsmanship across India.'],
+            ['Values', 'Integrity, precision and a deep respect for materials and the people we serve.'],
+          ].map(([t, d], i) => (
+            <Reveal key={t} delay={i * 90} className="bg-card p-8 md:p-10">
+              <h3 className="font-serif text-2xl">{t}</h3>
+              <p className="mt-4 leading-relaxed text-muted-foreground">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="relative overflow-hidden bg-foreground text-background">
+        <img src="/images/built-in-furniture.png" alt="" className="absolute inset-0 h-full w-full object-cover opacity-20" />
+        <div className="relative mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
+          <Reveal>
+            <p className="text-[11px] uppercase tracking-luxury text-background/60">Manufacturing</p>
+            <h2 className="mt-4 max-w-2xl font-serif text-4xl font-light md:text-5xl">How we build</h2>
+          </Reveal>
+          <div className="mt-14 grid gap-10 md:grid-cols-4">
+            {[
+              ['Selection', 'Premium timber and veneers are hand-selected for grain and stability.'],
+              ['Engineering', 'Cores are engineered for strength, acoustics and longevity.'],
+              ['Finishing', 'Surfaces are hand-sanded and finished with oils and lacquers.'],
+              ['Quality', 'Every piece is inspected before white-glove delivery and installation.'],
+            ].map(([t, d], i) => (
+              <Reveal key={t} delay={i * 90}>
+                <p className="font-serif text-3xl text-accent">{String(i + 1).padStart(2, '0')}</p>
+                <h3 className="mt-4 text-lg uppercase tracking-wide-luxury">{t}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-background/70">{d}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="mx-auto max-w-[1400px] px-5 py-20 text-center md:px-10 md:py-28">
+        <Reveal>
+          <h2 className="mx-auto max-w-2xl text-balance font-serif text-4xl font-light md:text-5xl">
+            Meet the person behind the craft.
+          </h2>
+          <Link
+            href="/owner"
+            className="mt-8 inline-block bg-foreground px-8 py-4 text-[11px] uppercase tracking-wide-luxury text-background transition-transform hover:scale-[1.03]"
+          >
+            Read the founder&apos;s message
+          </Link>
+        </Reveal>
+      </section>
+    </>
+  )
+}
